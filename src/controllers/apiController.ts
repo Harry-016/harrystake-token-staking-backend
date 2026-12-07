@@ -12,7 +12,7 @@ const nonces: { [wallet: string]: string } = {};
 
 export async function getUserPositions(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         const positions = await Position.find({ user: new RegExp(`^${wallet}$`, "i") }).lean();
         
         const planRates: any = {
@@ -37,7 +37,7 @@ export async function getUserPositions(req: Request, res: Response) {
 
 export async function getUserHistory(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         const txs = await Transaction.find({ user: new RegExp(`^${wallet}$`, "i") }).sort({ timestamp: -1 });
         res.json(txs);
     } catch (e) {
@@ -47,7 +47,7 @@ export async function getUserHistory(req: Request, res: Response) {
 
 export async function getAdminNonce(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         if (wallet !== ADMIN_WALLET_ADDRESS) {
             return res.status(403).json({ error: "Not authorized" });
         }

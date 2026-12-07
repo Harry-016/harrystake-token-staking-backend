@@ -19,7 +19,7 @@ process.on('unhandledRejection', (reason, promise) => {
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api", apiRouter);
 
-const PORT = process.env.BACKEND_PORT || 3001;
+const PORT = process.env.PORT || process.env.BACKEND_PORT || 3001;
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/harrystake";
 
 async function main() {
@@ -29,8 +29,8 @@ async function main() {
             serverSelectionTimeoutMS: 5000 // Timeout after 5s instead of hanging
         });
         console.log("MongoDB connected");
-    } catch (e) {
-        console.error("MongoDB connection failed (it may be paused/asleep):", e.message);
+    } catch (e: any) {
+        console.error("MongoDB connection failed (it may be paused/asleep):", e?.message || e);
         // We will continue starting the server anyway so the frontend doesn't get ECONNREFUSED
     }
 
